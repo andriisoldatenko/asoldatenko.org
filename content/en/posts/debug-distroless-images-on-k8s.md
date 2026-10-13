@@ -57,7 +57,7 @@ func main() {
 }
 ```
 
-#### `cat go.mod`
+### `cat go.mod`
 
 ```go
 module example.com/hello
@@ -65,7 +65,7 @@ module example.com/hello
 go 1.25.0
 ```
 
-#### `cat Dockerfile`
+### `cat Dockerfile`
 
 ```dockerfile
 FROM golang:1.26 as build
