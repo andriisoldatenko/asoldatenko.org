@@ -557,24 +557,23 @@ Insert command output into the file:
 
 ```vim
 :r!echo -n "hi\!" | base64 | tr -d "\n"
-||||||| Stash base
-## Trivy
-=======
+```
+
 ## Trivy
 
 For exam it's useful to grep list of CVE:
 
-trivy httpd:2.4.39-alpine | egrep  "CVE-2021-28831|CVE-2016-9841"
-
-Also to find an image simplies:
-
+```bash
+trivy image httpd:2.4.39-alpine | grep -E "CVE-2021-28831|CVE-2016-9841"
 ```
+
+Also to find images simpler:
+
+```bash
 k -n applications get pod -oyaml | grep image:
 
-but 
-
+# but
 k get --help | grep custom
-
 ```
 
 ## kube-bench
@@ -588,9 +587,9 @@ kube-bench run --targets master --check 1.3.2
 ## docker/podman
 
 Create two Docker containers sharing the same PID namespace
-```
-docker --rm run --name app1 -d nginx:alpine sleep infinity
 
+```bash
+docker run --rm --name app1 -d nginx:alpine sleep infinity
 
 # --pid=""  : Set the PID (Process) Namespace mode for the container,
 #             'container:<name|id>': joins another container's PID namespace
@@ -601,7 +600,7 @@ docker run --name app2 --pid=container:app1 -d nginx:alpine sleep infinity
 
 Podman:
 
-```
+```bash
 podman run -d --name app1 nginx:alpine sleep infinity
 
 podman run -d --name app2 --pid=container:app1 nginx:alpine sleep infinity
@@ -617,11 +616,9 @@ PID   USER     TIME  COMMAND
 
 ## ImagePolicyWebhook setup
 
-
 `vim /etc/kubernetes/manifests/kube-apiserver.yaml`
 
-
-```
+```yaml
 spec:
   containers:
   - command:
@@ -630,9 +627,8 @@ spec:
     - --admission-control-config-file=/etc/kubernetes/policywebhook/admission_config.json
 ```
 
-
 ## Image Use Digest
 
-```
+```bash
 k set image deploy crazy-deployment httpd=httpd@sha256:c7b8040505e2e63eafc82d37148b687ff488bf6d25fc24c8bf01d71f5b457531
 ```
