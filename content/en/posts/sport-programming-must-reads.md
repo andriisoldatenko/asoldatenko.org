@@ -12,7 +12,7 @@ toc: false
 
 ### Intro
 
-This is my personal collection of sport programming or competitive programing resources.
+This is my personal collection of sport programming or competitive programming resources.
 
 ### How to Practice
 
@@ -35,18 +35,18 @@ Of course, you need to practice, practice and learn new stuff :)
 
 #### Books
 
-- [Introduction to Algorithms, 3rd Edition (MIT Press) by Thomas H. Cormen et al.](https://amzn.com/0262033844) - well-known CLRS book, one of my favorite book especially recommended before [Google interview](How should I prepare for my Google interview if I have 1 month left?).
+- [Introduction to Algorithms, 3rd Edition (MIT Press) by Thomas H. Cormen et al.](https://amzn.com/0262033844) - well-known CLRS book, one of my favorite books, especially recommended before [Google interview](https://www.quora.com/How-should-I-prepare-for-my-Google-interview-if-I-have-1-month-left).
 - [Algorithm Design by Jon Kleinberg and Éva Tardos](https://amzn.com/0321295358)
 - [Algorithms by Sanjoy Dasgupta](https://amzn.com/0073523402)
 - [The Algorithm Design Manual by Steven S Skiena](https://amzn.com/1849967202)
-- [Algorithms  4th Edition by Robert Sedgewick and Kevin Wayne](https://amzn.com/1849967202)
+- [Algorithms, 4th Edition by Robert Sedgewick and Kevin Wayne](https://amzn.com/032157351X)
 - [Programming Pearls (2nd Edition) by Jon Bentley](https://amzn.com/0201657880)
 - [Algorithms and Data Structures: The Basic Toolbox](https://people.mpi-inf.mpg.de/~mehlhorn/ftp/Mehlhorn-Sanders-Toolbox.pdf)
 - [Shen book](https://old.mccme.ru//free-books//shen/shen-progbook.pdf)
 
 #### Books: graphs and contest algorithms
 
-- [Competitive Programming 4 by Steven Halim and Felix Halim](https://www.goodreads.com/search?q=Competitive+Programming+4+Halim) - BFS over implicit graphs and state-space search.
+- [Competitive Programming 4 by Steven Halim, Felix Halim and Suhendry Effendy](https://www.goodreads.com/search?q=Competitive+Programming+4+Halim+Effendy) - BFS over implicit graphs and state-space search.
 - [Grokking Algorithms by Aditya Bhargava](https://www.goodreads.com/search?q=Grokking+Algorithms+Bhargava) - gentle, illustrated intro to BFS and queues.
 - [Introduction to Graph Theory by Douglas West](https://www.goodreads.com/search?q=Introduction+to+Graph+Theory+Douglas+West)
 
