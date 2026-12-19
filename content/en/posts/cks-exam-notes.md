@@ -541,7 +541,7 @@ Generate SBOM with `bom`:
 bom generate --image registry.k8s.io/kube-apiserver:v1.31.0 --format json --output kube-apiserver.spdx.json
 ```
 
-## kubectl tricks
+## kubectl tips
 
 At the start of the exam add aliases to `~/.bashrc`, so they work in every terminal:
 
@@ -582,6 +582,39 @@ Find all securityContexts of pods/containers:
 
 ```bash
 kubectl get pods -o=custom-columns='N:metadata.name,PSC:..securityContext'
+```
+
+Generate YAML instead of writing it by hand:
+
+```bash
+k run tmp --image=nginx $dry > pod.yaml
+k create deploy web --image=nginx $dry > deploy.yaml
+k -n t23 get pod service-list -o yaml > pod.yaml   # edit and re-apply
+```
+
+Pod fields can't be changed in place, recreate it:
+
+```bash
+k replace --force -f pod.yaml
+k delete pod tmp --force --grace-period=0   # don't wait 30s
+```
+
+Explore any field without the docs:
+
+```bash
+k explain pod.spec --recursive | less
+```
+
+Debug from a throwaway pod:
+
+```bash
+k run tmp --rm -it --restart=Never --image=busybox -- wget -qO- -T2 http://web.default
+```
+
+Recent events, newest last:
+
+```bash
+k get events -A --sort-by=.lastTimestamp | tail
 ```
 
 ## vim tips
