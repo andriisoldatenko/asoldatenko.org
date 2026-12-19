@@ -6,12 +6,8 @@ draft = true
 
 ## Intro
 
-Originally I've created this page with just a reading list,
-but later I found it useless. So it only consists of notes and lessons
-I learnt the hard way :)
-
-The exam is 2 hours of 15-20 hands-on tasks, you need 67% to pass and an active CKA
-([curriculum v1.34](https://github.com/cncf/curriculum/blob/master/CKS_Curriculum%20v1.34.pdf)).
+My CKS notes and lessons learnt the hard way. The exam: 2 hours, 15-20 hands-on tasks,
+67% to pass, CKA required ([curriculum](https://github.com/cncf/curriculum/blob/master/CKS_Curriculum%20v1.34.pdf)).
 
 | Domain | % | Topics |
 |---|---|---|
