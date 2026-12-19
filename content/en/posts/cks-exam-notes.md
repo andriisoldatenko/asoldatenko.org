@@ -126,9 +126,9 @@ falco_rules.yaml:- rule: Terminal shell in container
 > on upgrade, and the local file is loaded later, so a rule with the same name overrides the default one.
 > Restart Falco afterwards: `systemctl restart falco`
 
-## apiserver
+## kube-apiserver
 
-https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#noderestriction
+Enable an admission plugin, e.g. [NodeRestriction](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#noderestriction):
 
 ```bash
 vim /etc/kubernetes/manifests/kube-apiserver.yaml
@@ -137,19 +137,16 @@ vim /etc/kubernetes/manifests/kube-apiserver.yaml
 --enable-admission-plugins=NodeRestriction,<existing-plugins>
 ```
 
-## Troubleshoot api-server
+If it doesn't come back after the change, check the logs:
 
-```text
-/var/log/pods
-/var/log/containers
+```bash
 crictl ps -a | grep kube-apiserver
 crictl logs <container-id>
-kubelet logs: /var/log/syslog or journalctl -u kubelet
+ls /var/log/pods /var/log/containers
 
-# syslogs:
+# kubelet logs
+journalctl -u kubelet
 tail -f /var/log/syslog | grep apiserver
-
-# or:
 journalctl | grep apiserver
 ```
 
