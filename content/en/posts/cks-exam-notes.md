@@ -50,39 +50,11 @@ Skip multiple-choice courses and "dumps", the exam is 100% hands-on.
 Suggested order: Killercoda daily (RBAC, NetworkPolicy, Falco) → ViktorUJ labs on weak topics →
 ViktorUJ mocks 01-04 with a timer → killer.sh session 1 → fix gaps → killer.sh session 2.
 
-## Intro Falco
+## Falco
 
-Prioritize hands-on practice with Falco, CIS benchmarks (kube-bench), network policies, and immutable root filesystems.
-
-Idea: Since these are shell settings, you will need to add them to `.bashrc` to ensure they are active
-in all terminal emulators you start, therefore at the beginning of the exam open a terminal and do
-> NOTE:
-> try it with ssh, will it work?
-
-```bash
-alias kgp='kubectl get pods'
-export dry='--dry-run=client -o yaml'
-
-vi ~/.bashrc
-```
-
-Refresh YAML structure with `k explain` instead of searching the docs:
-
-```bash
-k explain pods.spec | grep -C5 nodeName
-k explain pods.spec.securityContext
-k explain deployments.spec.template.spec
-```
-
-https://medium.com/@kienlt.qn/prepare-for-the-certified-kubernetes-security-specialist-cks-exam-in-2025-b8bdcac60e4b
-https://github.com/kubesimplify/cks-certification
-https://github.com/techiescamp/cks-certification-guide
-https://www.youtube.com/watch?v=_l232KiJHNA
-
-## Falco tips
-
-https://falco.org/docs/concepts/rules/basic-elements/
-https://falco.org/docs/reference/rules/supported-fields/
+Prioritize hands-on practice with Falco. Rule syntax:
+[basic elements](https://falco.org/docs/concepts/rules/basic-elements/),
+[supported fields](https://falco.org/docs/reference/rules/supported-fields/).
 
 ```bash
 # list all loaded rules
@@ -574,6 +546,21 @@ bom generate --image registry.k8s.io/kube-apiserver:v1.31.0 --format json --outp
 
 ## kubectl tricks
 
+At the start of the exam add aliases to `~/.bashrc`, so they work in every terminal:
+
+```bash
+alias kgp='kubectl get pods'
+export dry='--dry-run=client -o yaml'
+```
+
+Refresh YAML structure with `k explain` instead of searching the docs:
+
+```bash
+k explain pods.spec | grep -C5 nodeName
+k explain pods.spec.securityContext
+k explain deployments.spec.template.spec
+```
+
 Copy/paste from [kubectl quick reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/):
 
 ```bash
@@ -715,7 +702,11 @@ Study guides:
 - https://github.com/walidshaari/Certified-Kubernetes-Security-Specialist
 - https://github.com/zealvora/certified-kubernetes-security-specialist/
 - https://github.com/jangroth/kubernetes-certification-notes/blob/main/cks/studycard.md
+- https://github.com/techiescamp/cks-certification-guide
+- https://github.com/kubesimplify/cks-certification
+- [Prepare for the CKS exam in 2025](https://medium.com/@kienlt.qn/prepare-for-the-certified-kubernetes-security-specialist-cks-exam-in-2025-b8bdcac60e4b)
 
 Videos:
 
 - [Kubernetes CKS Full Course Theory + Practice + Browser Scenarios](https://www.youtube.com/watch?v=d9xfB5qaOfg)
+- https://www.youtube.com/watch?v=_l232KiJHNA
