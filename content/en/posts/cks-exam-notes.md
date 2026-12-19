@@ -1,5 +1,5 @@
 +++
-title = 'CKS Exam Tips'
+title = 'CKS Exam Notes'
 date = 2026-08-24T20:28:50+02:00
 draft = true
 +++
@@ -8,7 +8,7 @@ draft = true
 ## Intro
 
 Originally I've created this page with just a reading list,
-but later I found it useless. So it only consists of tips and lessons
+but later I found it useless. So it only consists of notes and lessons
 I learnt the hard way :)
 
 ## Cluster Setup
@@ -91,6 +91,8 @@ Free / already paid for:
   your own kubeadm cluster to practice Falco, AppArmor and audit logs on real nodes
 - [kubesimplify/cks-certification](https://github.com/kubesimplify/cks-certification) - scenarios
   to run on your own cluster
+- [bmuschko/cks-study-guide](https://github.com/bmuschko/cks-study-guide) - manifests and exercises
+  from the O'Reilly "Certified Kubernetes Security Specialist (CKS) Study Guide" book, one folder per chapter
 
 Skip multiple-choice courses and "dumps", the exam is 100% hands-on.
 
@@ -301,6 +303,22 @@ k certificate approve myuser
 k get csr myuser -o jsonpath='{.status.certificate}' | base64 -d > myuser.crt
 ```
 
+Group membership comes from `O=` in the subject, e.g. user `jill` in group `observer`:
+
+```bash
+openssl req -new -key jill.key -subj "/CN=jill/O=observer" -out jill.csr
+```
+
+Add the user to kubeconfig and verify:
+
+```bash
+k config set-credentials jill --client-key=jill.key --client-certificate=jill.crt --embed-certs=true
+k config set-context jill --cluster=kubernetes --user=jill
+k --context jill auth whoami   # Username: jill, Groups: [observer system:authenticated]
+```
+
+See [Issue a Certificate for a Kubernetes API Client Using A CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/)
+
 ## RBAC
 
 (focus on it and practice daily) CKA/CKS filter by topic
@@ -341,6 +359,58 @@ kubectl apply -f https://raw.githubusercontent.com/ViktorUJ/cks/refs/heads/maste
 - create rolebinding dev in rbac-2, sa = dev in rbac-1 Namespace , role = dev
 - create pod dev-rbac NS=rbac-1 image = viktoruj/cks-lab, command = sleep 60000, SA=dev
 
+Exercises from the CKS study guide book:
+
+Bind a Role to the group (not the user!) `observer` in `default` with `get,list,watch` on
+pods, configmaps and secrets:
+
+```bash
+k -n default create role observe --verb=get,list,watch --resource=pods,configmaps,secrets
+k -n default create rolebinding observe --role=observe --group=observer
+
+k --context jill get configmaps   # works
+k --context jill get nodes        # Forbidden: User "jill" cannot list resource "nodes"
+```
+
+Pod that calls the API with its ServiceAccount token in a loop:
+
+```bash
+k create ns t23
+k -n t23 create sa api-call
+```
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: service-list
+  namespace: t23
+spec:
+  serviceAccountName: api-call
+  containers:
+  - name: service-list
+    image: alpine/curl:3.14
+    command: ['sh', '-c', 'while true; do curl -k -m 5 -H "Authorization: Bearer $(cat /var/run/secrets/kubernetes.io/serviceaccount/token)" https://kubernetes.default.svc.cluster.local/api/v1/namespaces/default/services; sleep 10; done']
+```
+
+`k -n t23 logs service-list` shows `403 Forbidden` until the SA gets only the permission it needs:
+
+```bash
+k create clusterrole list-services --verb=list --resource=services
+k -n default create rolebinding list-services --clusterrole=list-services --serviceaccount=t23:api-call
+```
+
+Disable token automount and pass the token yourself:
+
+```bash
+k -n t23 create token api-call   # short-lived token, paste it into the curl command
+```
+
+```yaml
+spec:
+  automountServiceAccountToken: false
+```
+
 ## Network policies
 
 (focus on it and practice daily) CKA/CKS filter by topic
@@ -350,6 +420,51 @@ NP: Enable traffic from all ns WITH label hello=world
 
 ```bash
 ```
+
+Default deny all ingress in a namespace
+([docs](https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-policies)):
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+```
+
+Allow ingress to `tier=backend` on TCP 3000 only from `tier=frontend` pods in namespaces with `app=orion`.
+`namespaceSelector` and `podSelector` in the same `from` item = AND, as separate items (`- podSelector`) = OR:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-ingress
+  namespace: g04
+spec:
+  podSelector:
+    matchLabels:
+      tier: backend
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          app: orion
+      podSelector:
+        matchLabels:
+          tier: frontend
+    ports:
+    - protocol: TCP
+      port: 3000
+```
+
+Setup for this example:
+`k apply -f https://raw.githubusercontent.com/bmuschko/cks-study-guide/master/ch02/network-policy/setup.yaml`
 
 Netpol deny for all outgoing traffic from all pods in ns=app,except DNS (port=53, tcp+udp)
 
