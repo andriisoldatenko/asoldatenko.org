@@ -12,85 +12,17 @@ I learnt the hard way :)
 
 ## About the exam
 
-| | |
-|---|---|
-| Duration | 2 hours |
-| Questions | 15-20 |
-| Passing score | 67% |
-| Prerequisite | CKA |
-| Curriculum | [CKS_Curriculum v1.34](https://github.com/cncf/curriculum/blob/master/CKS_Curriculum%20v1.34.pdf) |
+2h, 15-20 hands-on tasks, 67% to pass, CKA required.
+[Curriculum v1.34](https://github.com/cncf/curriculum/blob/master/CKS_Curriculum%20v1.34.pdf)
 
-| Domain | Weight |
-|---|---|
-| Cluster Setup | 10% |
-| Cluster Hardening | 15% |
-| System Hardening | 15% |
-| Minimize Microservice Vulnerabilities | 20% |
-| Supply Chain Security | 20% |
-| Monitoring, Logging and Runtime Security | 20% |
-
-## Cluster Setup
-
-- Use NetworkPolicies to restrict
-cluster level access
-- Use CIS benchmark to review the security
-configuration of Kubernetes components
-(etcd, kubelet, kubedns, kubeapi)
-- Properly set up Ingress objects with TLS
-- Protect node metadata and endpoints
-- Verify platform binaries before deploying
-
-## Cluster Hardening
-
-- Use Role Based Access Controls to
-minimize exposure
-- Exercise caution in using service accounts
-e.g. disable defaults, minimize permissions
-on newly created ones
-- Restrict access to Kubernetes API
-- Upgrade Kubernetes to avoid vulnerabilities
-
-## System Hardening
-
-- Minimize host OS footprint (reduce attack
-surface)
-- Using least-privilege identity and access
-management
-- Minimize external access to the network
-- Appropriately use kernel hardening tools
-such as AppArmor, seccomp
-
-## Minimize Microservice Vulnerabilities
-
-- Use appropriate pod security standards
-- Manage kubernetes secrets
-- Understand and implement isolation
-techniques (multi-tenancy, sandboxed
-containers, etc.)
-- Implement Pod-to-Pod encryption
-(Cilium, Istio)
-
-## Supply Chain Security
-
-- Minimize base image footprint
-- Understand your supply chain (e.g. SBOM,
-CI/CD, artifact repositories)
-- Secure your supply chain (permitted
-registries, sign and validate artifacts, etc.)
-- Perform static analysis of user workloads
-and container images (e.g. Kubesec,
-KubeLinter)
-
-## Monitoring, Logging and Runtime Security
-
-- Perform behavioral analytics to detect
-malicious activities
-- Detect threats within physical infrastructure,
-apps, networks, data, users and workloads
-- Investigate and identify phases of attack and
-bad actors within the environment
-- Ensure immutability of containers at runtime
-- Use Kubernetes audit logs to monitor access
+| Domain | % | Topics |
+|---|---|---|
+| Cluster Setup | 10 | NetworkPolicies, CIS benchmark (kube-bench), Ingress TLS, node metadata/endpoints, verify binaries |
+| Cluster Hardening | 15 | RBAC, ServiceAccounts, restrict API access, upgrade cluster |
+| System Hardening | 15 | Minimal host OS, least privilege IAM, limit network access, AppArmor, seccomp |
+| Microservice Vulnerabilities | 20 | Pod Security Standards, Secrets, sandboxes (gVisor, Kata), Pod-to-Pod mTLS (Cilium, Istio) |
+| Supply Chain Security | 20 | Minimal base images, SBOM, allowed registries, image signing, static analysis (Kubesec, KubeLinter) |
+| Monitoring, Logging, Runtime | 20 | Falco, threat detection, attack investigation, immutable containers, audit logs |
 
 ## Where to practice
 
